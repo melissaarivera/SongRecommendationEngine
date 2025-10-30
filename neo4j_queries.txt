@@ -1,0 +1,18 @@
+// generating the song nodes
+load csv with headers from
+'file:///Users/ardem/classes/sample_dataset.csv'as users
+create (:song {name: users.song, album:users.album_name, artist:users.artists})
+
+// generating the similarity relationships
+load csv with headers from
+'file:///Users/ardem/classes/1st_percentile_filtered_songs.csv'as connections
+merge(x:song {name: connections.song})
+merge(y:song {name: connections.song2})
+merge (x)-[:similar{similarity: connections.SimilarityScore}]->(y)
+
+// querying the most similar songs to the Strokes album 'Is This It'
+match(n:song{album:"Is This It"})-[r:similar]-(p:song)
+where p.artist <> "The Strokes"
+return p.name, p.artist, p.album
+order by r.similarity asc
+limit 5

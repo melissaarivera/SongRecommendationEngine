@@ -1,0 +1,14 @@
+---
+:id: 241212915
+:submitters:
+- :name: Alyssa Demarco
+  :email: demarco.a@northeastern.edu
+- :name: Melissa Rivera
+  :email: rivera.me@northeastern.edu
+:created_at: !ruby/object:ActiveSupport::TimeWithZone
+  utc: 2024-03-22 22:11:48.813756000 Z
+  zone: !ruby/object:ActiveSupport::TimeZone
+    name: America/Los_Angeles
+  time: 2024-03-22 15:11:48.813756000 Z
+:status: processed
+:score: 100.0
